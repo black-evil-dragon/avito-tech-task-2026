@@ -1,3 +1,5 @@
+import { Footer } from "@widgets/footer";
+import { Header } from "@widgets/header";
 import { NetworkStatus } from "@widgets/network-status";
 import { Outlet } from "react-router-dom";
 
@@ -5,6 +7,8 @@ export const BaseLayout = () => {
     return (<>
 
         {/* App header */}
+        <Header />
+
 
         <NetworkStatus />
 
@@ -12,5 +16,6 @@ export const BaseLayout = () => {
         <Outlet />
 
         {/* App footer */}
+        <Footer />
     </>);
 };

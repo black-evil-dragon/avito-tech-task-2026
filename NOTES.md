@@ -41,11 +41,18 @@
 
 ### core/project-init
 
+[Github PR](https://github.com/talense-tasks/frontend-trainee-assignment-autumn-2026-flow-2-black-evil-dragon-aef4b6ea/pull/1)
+
 Здесь я организовал будущий проект используя методологию Feature-sliced design, упаковал все в docker контейнеры, настроил проксирование. 
 
 Остается настроить грамотную передачу .env, build и test стенды, добавить github-actions, но это я оставлю на будущее, если останется время.
 
 
+
 ## core/ui-init
 
-...
+
+
+> Случайно оставил название проекта как `roombook`, а в макетах `bookroom`. Сделал полное переименование.
+
+Занимался наметкой будущих компонентов приложения, выстраивал потенциальный сценарий по FSD. Подготовил `shared/api/endpoints` для будущих `query` и `mutation` запросов.
