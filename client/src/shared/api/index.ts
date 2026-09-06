@@ -15,3 +15,6 @@ export const API = createApi({
     endpoints: (builder) => ({})
 
 })
+
+
+export * from './types'

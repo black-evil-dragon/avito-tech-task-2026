@@ -9,6 +9,7 @@ export const BaseLayout = () => {
         {/* App header */}
         <Header />
 
+        <br />
 
         <NetworkStatus />
 

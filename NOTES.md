@@ -51,7 +51,7 @@
 
 ## core/ui-init
 
-
+[Github PR](https://github.com/talense-tasks/frontend-trainee-assignment-autumn-2026-flow-2-black-evil-dragon-aef4b6ea/pull/2)
 
 > Случайно оставил название проекта как `roombook`, а в макетах `bookroom`. Сделал полное переименование.
 
