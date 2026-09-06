@@ -1,18 +1,18 @@
 networks:
-  roombook-network:
+  bookroom-network:
     driver: bridge
 
 services:
   # * _______________________ NGINX _______________________
   nginx-dev:
-    container_name: roombook_nginx_dev
+    container_name: bookroom_nginx_dev
     image: nginx:stable-alpine
 
     volumes:
       - './nginx/nginx.dev.conf:/etc/nginx/nginx.conf'
 
     networks:
-      - roombook-network
+      - bookroom-network
 
     ports:
       - "80:80"
@@ -28,8 +28,8 @@ services:
 
   # * _______________________ BACK _______________________
   server-dev:
-    container_name: roombook_server_dev
-    hostname: roombook_server
+    container_name: bookroom_server_dev
+    hostname: bookroom_server
 
 
     environment:
@@ -46,7 +46,7 @@ services:
 
 
     networks:
-      - roombook-network
+      - bookroom-network
 
     ports:
       - "3000:3000"
@@ -59,8 +59,8 @@ services:
 
   # * _______________________ FRONT _______________________
   client-dev:
-    container_name: roombook_client_dev
-    hostname: roombook_client
+    container_name: bookroom_client_dev
+    hostname: bookroom_client
 
 
     environment:
@@ -80,7 +80,7 @@ services:
 
 
     networks:
-      - roombook-network
+      - bookroom-network
 
     ports:
       - "5173:5173"

@@ -1,11 +1,13 @@
 
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 
 
-import { HomePage } from "@pages/home";
-import { NoPage } from "@pages/no-page";
 import { BaseLayout } from "@app/layout/BaseLayout";
+import { BookingListPage } from "@pages/booking-list";
+import { NoPage } from "@pages/no-page";
+import { RoomDetailsPage } from "@pages/room-details";
+import { RoomListPage } from "@pages/room-list";
 
 
 
@@ -14,7 +16,18 @@ export function Routing() {
         <BrowserRouter>
             <Routes>
                 <Route path="/" element={<BaseLayout />}>
-                    <Route index element={<HomePage />}/>
+
+                    <Route index element={<Navigate to="/rooms" replace />}/>
+
+                    <Route path="rooms">
+                        <Route index element={<RoomListPage />} />
+                        <Route path=":roomId" element={<RoomDetailsPage />} />
+                    </Route>
+
+                    <Route path="bookings">
+                        <Route index element={<BookingListPage />} />
+                    </Route>
+
 
                     <Route path="*" element={<NoPage />} />
                 </Route>
