@@ -1,4 +1,5 @@
 import { OfficeSelect } from "@features/offices-filter"
+import { Button } from "@shared/ui/button";
 import { useState } from "react";
 
 export const RoomListPage = () => {
