@@ -1,15 +1,26 @@
-import { OfficeSelect } from "@features/offices-filter";
-import { RoomFilter } from "@features/rooms-filter";
-import { useState } from "react";
+import { BookingFilterProvider, BookingHeaderFilter, useBookingFilter } from "@widgets/booking-filter";
+
+
+
 
 export const RoomListPage = () => {
+    return (
+        <BookingFilterProvider>
+            <BookingHeaderFilter />
+            <RoomListContent />
+        </BookingFilterProvider>
+    );
+};
 
-    const [v, setV] = useState<string>("")
 
+const RoomListContent = () => {
+    const data = useBookingFilter()
+
+    console.log(data);
 
     return (<>
-        <OfficeSelect value={v} onChange={setV}/>
+        <h1>Доступные переговорные в этом офисе</h1>
+    </>)
+}
 
-        <RoomFilter />
-    </>);
-};
+

@@ -1,1 +1,1 @@
-export { RoomFilter } from './ui/RoomFilter'
+export { RoomFilter, type RoomFilterValues } from './ui/RoomFilter'

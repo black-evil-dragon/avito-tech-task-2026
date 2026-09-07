@@ -1,58 +1,103 @@
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 
 
 import type { Office } from "@entities/office";
 
-import { useGetOfficesQuery } from "../api";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
 
 
 
 interface OfficeSelectProps {
-    value: string,
-    onChange: (value: string) => void
+    offices: Office[],
+    selectedId?: string | null,
+
+    isLoading?: boolean
+
+    onChange: (value: string | null) => void
 }
 
 
 export const OfficeSelect = ({
-    value,
-    onChange
+    offices,
+    selectedId,
+    isLoading,
+    onChange,
+
 }: OfficeSelectProps) => {
-    const { data, isLoading } = useGetOfficesQuery()
-    const officies = data?.items || []
+
+    const [localTime, setLocalTime] = useState<string>("---")
+
+    // * Вообще подумал, что у компании не так может быть офисов,
+    // * чтобы использовать useMemo
+    // const officiesMap = useMemo(() => officies.reduce(
+    //     (acc, val) => {
+    //         acc[val.id] = val
+    //         return acc
+    //     }, {} as Record<string, Office>
+    // ), [officies])
 
 
-    const officiesMap = useMemo(() => officies.reduce(
-        (acc, val) => {
-            acc[val.id] = val
-            return acc
-        }, {} as Record<string, Office>
-    ), [officies])
+    // const currentOffice = !!selectedId ? officiesMap[selectedId] : null
 
-
-
-    const currentOffice = officiesMap[value]
+    const currentOffice = offices.find(office => office.id === selectedId) || null
     const currentAddress = currentOffice?.address || "Адрес не выбран"
-    const currentTimezone = currentOffice?.timezone || "---"
 
 
 
-    if (isLoading) return <div>Загрузка</div>
+    useEffect(() => {
+        if (!currentOffice?.timezone) {
+            setLocalTime("---")
+            return
+        }
+
+        const updateTime = () => {
+            try {
+                const timePart = new Date().toLocaleTimeString("ru-RU", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    timeZone: currentOffice.timezone,
+                })
+
+                setLocalTime(timePart)
+
+            } catch (e) {
+                setLocalTime("---")
+            }
+        }
+
+        updateTime()
+        const interval = setInterval(updateTime, 60 * 100)
+
+        return () => clearInterval(interval)
+    }, [currentOffice?.timezone])
 
 
 
 
     return <>
-        <select name="office-select" value={value} onChange={e => onChange(e.target.value)}>
-            <option value="">Выберите офис</option>
-            {officies.length > 0 &&
-                officies.map(office =>
-                    <option key={office.id} value={office.id}>{office.name}</option>
-                )
-            }
-        </select>
+        <Select
+            value={selectedId || ""}
+            onValueChange={onChange}
+            disabled={isLoading}
+        >
+            <SelectTrigger>
+                <SelectValue placeholder={isLoading ? "Загрузка..." : "Выберите офис"} >
+                    {currentOffice ? currentOffice.name : undefined}
+                </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+                {offices.map((office) => (
+                    <SelectItem key={office.id} value={office.id}>
+                        {office.name}
+                    </SelectItem>
+                ))}
+            </SelectContent>
+        </Select>
 
         <div>
-            <span>{currentAddress}</span> * <span>Местное время: {currentTimezone}</span>
+            <span>{currentAddress}</span>
+            *
+            <span>Местное время: {localTime}</span>
         </div>
     </>
 };

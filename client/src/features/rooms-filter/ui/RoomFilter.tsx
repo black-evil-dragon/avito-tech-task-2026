@@ -4,7 +4,7 @@ import { ru } from "date-fns/locale/ru";
 import { Calendar02Icon, Clock01Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 
 
 import { Calendar } from "@shared/ui/calendar";
@@ -13,13 +13,40 @@ import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
 
 
+interface RoomFilterProps {
+    values: RoomFilterValues
+    onChange: (updater: (prev: RoomFilterValues) => RoomFilterValues) => void
+}
 
-export const RoomFilter = () => {
-    const [date, setDate] = useState<Date | undefined>(new Date(2024, 9, 24))
-    const [time, setTime] = useState<string>("")
-    const [duration, setDuration] = useState<string | null>("60")
-    const [capacity, setCapacity] = useState<string | null>("4")
+export interface RoomFilterValues {
+    date?: Date
+    time: string
+    duration: string | null
+    capacity: string | null
+}
 
+export const RoomFilter = ({ values, onChange }: RoomFilterProps) => {
+    const { date, time, duration, capacity } = values
+
+
+    const updateField = <K extends keyof RoomFilterValues>(key: K, value: RoomFilterValues[K]) => {
+        onChange((prev) => ({ ...prev, [key]: value }))
+    }
+
+    const handleTimeChange = (e: ChangeEvent<HTMLInputElement>) => {
+        let val = e.target.value.replace(/\D/g, "")
+        if (val.length > 4) val = val.slice(0, 4)
+        if (val.length > 2) val = `${val.slice(0, 2)}:${val.slice(2)}`
+        updateField("time", val)
+    }
+
+    const handleTimeBlur = () => {
+        if (!time) return
+        const [hours, minutes] = time.split(":").map(Number)
+        if (time.length < 5 || hours > 23 || minutes > 59) {
+            updateField("time", "")
+        }
+    }
 
     return (<>
         <div>
@@ -33,7 +60,7 @@ export const RoomFilter = () => {
                     <Calendar
                         mode="single"
                         selected={date}
-                        onSelect={setDate}
+                        onSelect={(newDate) => updateField("date", newDate)}
 
                         locale={ru}
                     />
@@ -49,13 +76,14 @@ export const RoomFilter = () => {
                 type="text"
                 placeholder="-- : --"
                 value={time}
-                onChange={(e) => setTime(e.target.value)}
+                onChange={handleTimeChange}
+                onBlur={handleTimeBlur}
             />
         </div>
 
         <div>
             <label>Длительность</label>
-            <Select value={duration} onValueChange={setDuration}>
+            <Select value={duration} onValueChange={(val) => updateField("duration", val)}>
                 <SelectTrigger>
                     <SelectValue placeholder="Выберите длительность" />
                 </SelectTrigger>
@@ -75,7 +103,7 @@ export const RoomFilter = () => {
 
         <div>
             <label>Вместимость</label>
-            <Select value={capacity} onValueChange={setCapacity}>
+            <Select value={capacity} onValueChange={(val) => updateField("capacity", val)}>
                 <SelectTrigger>
                     <HugeiconsIcon icon={UserGroupIcon} />
                     <SelectValue placeholder="Мин. количество" />
