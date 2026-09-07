@@ -1,4 +1,5 @@
 import { useGetBookingsByRoomQuery } from "@entities/room";
+import { useGetMeQuery } from "@entities/user";
 import { Calendar } from "@shared/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
 import { useBookingFilter } from "@widgets/booking-filter";
@@ -20,6 +21,7 @@ interface BookingTimetableProps {
 }
 
 export const BookingTimetable = ({ roomId }: BookingTimetableProps) => {
+    const { data: user } = useGetMeQuery();
     const {filterValues} = useBookingFilter()
     const [date, setDate] = useState<Date>(filterValues.date ?? new Date())
 
