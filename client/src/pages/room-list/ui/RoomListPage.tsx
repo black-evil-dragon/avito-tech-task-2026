@@ -1,5 +1,5 @@
-import { OfficeSelect } from "@features/offices-filter"
-import { Button } from "@shared/ui/button";
+import { OfficeSelect } from "@features/offices-filter";
+import { RoomFilter } from "@features/rooms-filter";
 import { useState } from "react";
 
 export const RoomListPage = () => {
@@ -9,5 +9,7 @@ export const RoomListPage = () => {
 
     return (<>
         <OfficeSelect value={v} onChange={setV}/>
+
+        <RoomFilter />
     </>);
 };
