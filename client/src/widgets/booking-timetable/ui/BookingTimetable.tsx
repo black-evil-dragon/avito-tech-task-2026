@@ -1,6 +1,7 @@
 import { useGetBookingsByRoomQuery } from "@entities/room";
 import { Calendar } from "@shared/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
+import { useBookingFilter } from "@widgets/booking-filter";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale";
 
@@ -19,7 +20,8 @@ interface BookingTimetableProps {
 }
 
 export const BookingTimetable = ({ roomId }: BookingTimetableProps) => {
-    const [date, setDate] = useState<Date>(new Date())
+    const {filterValues} = useBookingFilter()
+    const [date, setDate] = useState<Date>(filterValues.date ?? new Date())
 
     const hours = Array.from({ length: 12 }, (_, i) => 9 + i)
 
@@ -77,7 +79,7 @@ export const BookingTimetable = ({ roomId }: BookingTimetableProps) => {
                             <div className="flex-1 relative">
                                 {currentEvent && (
                                     <div>
-                                        {currentEvent.title}
+                                        {currentEvent.title} {currentEvent.userId}
                                     </div>
                                 )}
                             </div>

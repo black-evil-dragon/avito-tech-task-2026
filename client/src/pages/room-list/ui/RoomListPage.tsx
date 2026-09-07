@@ -19,10 +19,10 @@ import { RoomListNoOffice } from "./RoomListNoOffice";
 
 export const RoomListPage = () => {
     return (
-        <BookingFilterProvider>
+        <>
             <BookingHeaderFilter />
             <RoomListContent />
-        </BookingFilterProvider>
+        </>
     );
 };
 

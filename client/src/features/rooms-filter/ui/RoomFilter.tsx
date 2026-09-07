@@ -8,11 +8,22 @@ import { type ChangeEvent } from "react";
 
 
 import { Calendar } from "@shared/ui/calendar";
-import { Input } from "@shared/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
 import { TimePickerStep } from "@shared/ui/timepicker";
 
+
+
+const DURATION_OPTIONS = [
+    { value: "15", label: "15 мин" },
+    { value: "30", label: "30 мин" },
+    { value: "45", label: "45 мин" },
+    { value: "60", label: "1 час" },
+    { value: "75", label: "1 ч 15 мин" },
+    { value: "90", label: "1 ч 30 мин" },
+    { value: "105", label: "1 ч 45 мин" },
+    { value: "120", label: "2 часа" },
+];
 
 interface RoomFilterProps {
     values: RoomFilterValues
@@ -28,6 +39,8 @@ export interface RoomFilterValues {
 
 export const RoomFilter = ({ values, onChange }: RoomFilterProps) => {
     const { date, time, duration, capacity } = values
+
+    const selectedOption = DURATION_OPTIONS.find(opt => opt.value === duration);
 
 
     const updateField = <K extends keyof RoomFilterValues>(key: K, value: RoomFilterValues[K]) => {
@@ -78,17 +91,12 @@ export const RoomFilter = ({ values, onChange }: RoomFilterProps) => {
             <label>Длительность</label>
             <Select value={duration} onValueChange={(val) => updateField("duration", val)}>
                 <SelectTrigger>
-                    <SelectValue placeholder="Выберите длительность" />
+                    <SelectValue placeholder="Выберите длительность">{selectedOption?.label}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="15">15 мин</SelectItem>
-                    <SelectItem value="30">30 мин</SelectItem>
-                    <SelectItem value="45">45 мин</SelectItem>
-                    <SelectItem value="60">1 час</SelectItem>
-                    <SelectItem value="75">1 ч 15 мин</SelectItem>
-                    <SelectItem value="90">1 ч 30 мин</SelectItem>
-                    <SelectItem value="105">1 ч 45 мин</SelectItem>
-                    <SelectItem value="120">2 часа</SelectItem>
+                    {DURATION_OPTIONS.map(({ label, value }) =>
+                        <SelectItem key={value} value={value}>{label}</SelectItem>
+                    )}
                 </SelectContent>
             </Select>
         </div>
