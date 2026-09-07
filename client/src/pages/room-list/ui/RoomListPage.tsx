@@ -1,6 +1,19 @@
-import { useGetRoomsQuery } from "@entities/room";
-import { formatToIsoInterval } from "@shared/lib/utils/formatToIsoInterval";
+
 import { BookingFilterProvider, BookingHeaderFilter, useBookingFilter } from "@widgets/booking-filter";
+
+import { RoomCard, useGetRoomsQuery } from "@entities/room";
+
+import { formatToIsoInterval } from "@shared/lib/utils/formatToIsoInterval";
+
+
+import { RoomListEmpty } from "./RoomListEmpty";
+import { RoomListError } from "./RoomListError";
+import { RoomListLoading } from "./RoomListLoading";
+import { RoomListNoOffice } from "./RoomListNoOffice";
+import { Button } from "@shared/ui/button";
+import { Link, useNavigate } from "react-router-dom";
+import { ROUTES } from "@shared/config";
+import { useMemo } from "react";
 
 
 
@@ -15,38 +28,11 @@ export const RoomListPage = () => {
 };
 
 
-const RoomListNoOffice = () => {
-
-    return (<>
-        Выберите офис
-        Для просмотра доступных переговорных сначала выберите офис из списка выше
-    </>)
-}
-
-
-const RoomListEmpty = () => {
-    const { resetFilterValues } = useBookingFilter()
-
-    return (<>
-        Нет доступных переговорных
-        Попробуйте изменить параметры фильтрации или выбрать другой офис
-        <button onClick={() => resetFilterValues()}>Сбросить</button>
-    </>)
-}
-
-
-const RoomListSkeleton = () => {
-
-    return (<>
-        Загрузка
-    </>)
-}
 
 
 
-
-
-const RoomListContent = () => {
+export const RoomListContent = () => {
+    const navigate = useNavigate()
     const { officeId, filterValues } = useBookingFilter()
 
     // TODO: выглядит костыльно
@@ -54,7 +40,7 @@ const RoomListContent = () => {
     // const hasValidTime = Boolean(filterValues.date && filterValues.time && filterValues.duration);
 
 
-    const { data, isLoading, isError, refetch } = useGetRoomsQuery({
+    const queryParams = useMemo(() => ({
         officeId: officeId ?? undefined,
 
         ...formatToIsoInterval({
@@ -64,6 +50,10 @@ const RoomListContent = () => {
         }),
 
         ...(filterValues.capacity && { minCapacity: filterValues.capacity })
+    }), [officeId, filterValues.date, filterValues.time, filterValues.duration, filterValues.capacity])
+
+    const { data, isLoading, isError, refetch } = useGetRoomsQuery({
+        ...queryParams
     }, {
         skip: !hasOffice
     })
@@ -77,27 +67,37 @@ const RoomListContent = () => {
     }
 
     if (isLoading) {
-        return <RoomListSkeleton />
+        return <RoomListLoading />
     }
 
     if (isError) {
-        return (<>
-            Не удалось загрузить данные
-            Произошла ошибка при загрузке списка переговорных
-            <button onClick={() => refetch()}>Попробовать еще раз</button>
-        </>)
+        return <RoomListError onClick={() => refetch()} />
     }
 
 
-    return (
-        <>
-            {rooms.length > 0 ? (
-                "КОНТЕНТ"
-            ) : (
-                <RoomListEmpty />
-            )}
-        </>
-    )
+    return (<>
+        {!(rooms.length > 0) ? <RoomListEmpty />
+            : <>
+
+                <div className="grid grid-cols-3 gap-8">
+                    {rooms.map(room => (
+
+                        <RoomCard
+                            key={room.id}
+                            room={room}
+                            actions={<div className="flex gap-3">
+                                <Link to={ROUTES.ROOMS.LINK_DETAILS(room.id)} className="flex flex-1 items-center justify-center">Подробнее</Link>
+
+                                {/* TODO FEATURE BOOKING-CREATE */}
+                                <Button className="flex-1">Забронировать</Button>
+                            </div>}
+                        />
+
+
+                    ))}
+                </div>
+            </>}
+    </>)
 }
 
 

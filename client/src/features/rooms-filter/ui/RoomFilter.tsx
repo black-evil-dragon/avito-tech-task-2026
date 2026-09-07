@@ -33,19 +33,13 @@ export const RoomFilter = ({ values, onChange }: RoomFilterProps) => {
         onChange((prev) => ({ ...prev, [key]: value }))
     }
 
+
+    // TODO: ADD DEBOUNCE
     const handleTimeChange = (e: ChangeEvent<HTMLInputElement>) => {
         let val = e.target.value.replace(/\D/g, "")
         if (val.length > 4) val = val.slice(0, 4)
         if (val.length > 2) val = `${val.slice(0, 2)}:${val.slice(2)}`
         updateField("time", val)
-    }
-
-    const handleTimeBlur = () => {
-        if (!time) return
-        const [hours, minutes] = time.split(":").map(Number)
-        if (time.length < 5 || hours > 23 || minutes > 59) {
-            updateField("time", "")
-        }
     }
 
     return (<>
@@ -73,11 +67,11 @@ export const RoomFilter = ({ values, onChange }: RoomFilterProps) => {
             <label>Время начала</label>
             <HugeiconsIcon icon={Clock01Icon} />
             <Input
-                type="text"
+                type="time"
                 placeholder="-- : --"
                 value={time}
                 onChange={handleTimeChange}
-                onBlur={handleTimeBlur}
+                // onBlur={handleTimeBlur}
             />
         </div>
 
