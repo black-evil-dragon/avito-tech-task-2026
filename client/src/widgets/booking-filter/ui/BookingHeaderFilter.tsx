@@ -1,7 +1,11 @@
 
-import { OfficeSelect, useGetOfficesQuery } from "@features/offices-filter";
+import { OfficeSelect } from "@features/offices-filter";
 import { RoomFilter } from "@features/rooms-filter";
+
+import { useGetOfficesQuery } from "@entities/office";
+
 import { useBookingFilter } from "../model/useBookingFilter";
+
 
 
 

@@ -1,3 +1,4 @@
+import { useGetRoomsQuery } from "@entities/room";
 import { BookingFilterProvider, BookingHeaderFilter, useBookingFilter } from "@widgets/booking-filter";
 
 
@@ -14,9 +15,13 @@ export const RoomListPage = () => {
 
 
 const RoomListContent = () => {
-    const data = useBookingFilter()
+    const { officeId } = useBookingFilter()
 
-    console.log(data);
+    useGetRoomsQuery({
+        officeId: officeId ?? undefined
+    }, {skip: !officeId})
+
+
 
     return (<>
         <h1>Доступные переговорные в этом офисе</h1>

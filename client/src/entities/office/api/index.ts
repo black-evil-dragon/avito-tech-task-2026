@@ -7,7 +7,7 @@ import { OFFICE_API } from "@shared/api/endpoints";
 
 
 
-export const officeSelectAPI = API.injectEndpoints({
+export const officeAPI = API.injectEndpoints({
 
     endpoints: (builder) => ({
 
@@ -23,4 +23,4 @@ export const officeSelectAPI = API.injectEndpoints({
 
 export const {
     useGetOfficesQuery
-} = officeSelectAPI;
+} = officeAPI;
