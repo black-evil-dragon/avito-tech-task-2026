@@ -1,6 +1,10 @@
-import React, { createContext, useContext, useMemo, useState } from "react"
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react"
+import { useSearchParams } from "react-router-dom"
+
+
 
 import type { RoomFilterValues } from "@features/rooms-filter"
+import { formatDateToYYYYMMDD, parseUrlDate } from "@shared/lib/utils/date-formatters"
 
 
 
@@ -24,13 +28,63 @@ const DEFAULT_VALUES = {
 }
 
 export const BookingFilterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [officeId, setOfficeId] = useState<string | null>(null)
-    const [filterValues, setFilterValues] = useState<RoomFilterValues>(DEFAULT_VALUES)
+    const [searchParams, setSearchParams] = useSearchParams()
+
+    const [officeId, setOfficeId] = useState<string | null>(() => {
+        const dateParam = searchParams.get("officeId")
+
+        return dateParam || null
+    })
 
 
-    const resetFilterValues = (defaultValues: RoomFilterValues = DEFAULT_VALUES ) => {
+    const [filterValues, setFilterValues] = useState<RoomFilterValues>(() => {
+        const dateParam = searchParams.get("date")
+        const durationParam = searchParams.get("duration")
+        const capacityParam = searchParams.get("capacity")
+
+        return {
+            ...DEFAULT_VALUES,
+            date: parseUrlDate(dateParam),
+            time: searchParams.get("time") || "",
+            duration: durationParam ? durationParam : "",
+            capacity: capacityParam ? capacityParam : ""
+        }
+    })
+
+
+
+    const resetFilterValues = (defaultValues: RoomFilterValues = DEFAULT_VALUES) => {
         setFilterValues(defaultValues)
     }
+
+
+
+    useEffect(() => {
+        const newParams = new URLSearchParams()
+
+
+        if (officeId) {
+            newParams.set("officeId", officeId)
+        }
+        if (filterValues.date) {
+            newParams.set("date", formatDateToYYYYMMDD(filterValues.date))
+        }
+        if (filterValues.time) {
+            newParams.set("time", filterValues.time)
+        }
+        if (filterValues.duration) {
+            newParams.set("duration", String(filterValues.duration))
+        }
+        if (filterValues.capacity) {
+            newParams.set("capacity", String(filterValues.capacity))
+        }
+
+
+        setSearchParams(newParams, { replace: true })
+
+    }, [officeId, filterValues, setSearchParams])
+
+
 
     const contextValue = useMemo(() => ({
         officeId,
@@ -39,7 +93,6 @@ export const BookingFilterProvider: React.FC<{ children: React.ReactNode }> = ({
         setFilterValues,
         resetFilterValues
     }), [officeId, filterValues]);
-
 
     return (
         <BookingFilterContext.Provider value={contextValue}>
