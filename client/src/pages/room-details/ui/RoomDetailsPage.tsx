@@ -7,11 +7,12 @@ import { RoomSidebar, useGetBookingsByRoomQuery, useGetDetailsQuery, type Room }
 import { ROUTES } from "@shared/config";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@shared/ui/breadcrumb";
 import { useMemo } from "react";
+import { BookingTimetable } from "@widgets/booking-timetable";
 
 
 
 
-const RoomDetailsBreadcrumbs = ({ room }: { room: Room}) => (
+const RoomDetailsBreadcrumbs = ({ room }: { room: Room }) => (
     <Breadcrumb>
         <BreadcrumbList>
             <BreadcrumbItem>
@@ -53,25 +54,12 @@ export const RoomDetailsPage = () => {
 
 
     const roomId = params.roomId
-    const baseDateStr = "2026-09-08T00:00:00.000Z";
 
-    const bookingsQueryParams = useMemo(() => {
-        const from = new Date(baseDateStr)
-        const to = new Date(baseDateStr)
 
-        from.setHours(9, 0, 0, 0);
-        to.setHours(20, 0, 0, 0);
-
-        return {
-            roomId,
-            to: to.toISOString(),
-            from: from.toISOString(),
-        }
-    }, [baseDateStr])
 
 
     const { data: room, isLoading } = useGetDetailsQuery(roomId)
-    const { data: bookings } = useGetBookingsByRoomQuery(bookingsQueryParams)
+
 
     if (isLoading)
         return "Загрузка"
@@ -83,5 +71,8 @@ export const RoomDetailsPage = () => {
         <RoomDetailsBreadcrumbs room={room} />
 
         <RoomSidebar room={room} />
+
+        <br />
+        <BookingTimetable roomId={roomId} />
     </>);
 };

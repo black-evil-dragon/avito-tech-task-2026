@@ -11,6 +11,7 @@ import { Calendar } from "@shared/ui/calendar";
 import { Input } from "@shared/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
+import { TimePickerStep } from "@shared/ui/timepicker";
 
 
 interface RoomFilterProps {
@@ -66,12 +67,10 @@ export const RoomFilter = ({ values, onChange }: RoomFilterProps) => {
         <div>
             <label>Время начала</label>
             <HugeiconsIcon icon={Clock01Icon} />
-            <Input
-                type="time"
-                placeholder="-- : --"
+            <TimePickerStep
+                step={15}
                 value={time}
-                onChange={handleTimeChange}
-                // onBlur={handleTimeBlur}
+                onChange={(v) => v !== null && updateField("time", v)}
             />
         </div>
 
