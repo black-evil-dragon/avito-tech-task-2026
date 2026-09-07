@@ -56,8 +56,14 @@
 > Случайно оставил название проекта как `roombook`, а в макетах `bookroom`. Сделал полное переименование.
 
 Занимался наметкой будущих компонентов приложения, выстраивал потенциальный сценарий по FSD. Подготовил `shared/api/endpoints` для будущих `query` и `mutation` запросов.
+
 ### feature/office-select (feature/booking-rooms)
 
+[Github PR](https://github.com/talense-tasks/frontend-trainee-assignment-autumn-2026-flow-2-black-evil-dragon-aef4b6ea/pull/5)
 
 > Фича оказалась слишком маленькой для ветки, поэтому далее в ней делал фичи для проекта в целом
 
+
+### feature/user-session
+
+Github PR
