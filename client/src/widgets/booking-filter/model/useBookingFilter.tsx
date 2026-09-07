@@ -10,25 +10,34 @@ interface BookingFilterContextType {
     filterValues: RoomFilterValues
     setOfficeId: (id: string | null) => void
     setFilterValues: (updater: (prev: RoomFilterValues) => RoomFilterValues) => void
+    resetFilterValues: (defaultValues?: RoomFilterValues) => void
 }
 
 const BookingFilterContext = createContext<BookingFilterContextType | undefined>(undefined)
 
 
+
+const DEFAULT_VALUES = {
+    time: "",
+    duration: "",
+    capacity: ""
+}
+
 export const BookingFilterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [officeId, setOfficeId] = useState<string | null>(null)
-    const [filterValues, setFilterValues] = useState<RoomFilterValues>({
-        time: "",
-        duration: "",
-        capacity: ""
-    })
+    const [filterValues, setFilterValues] = useState<RoomFilterValues>(DEFAULT_VALUES)
 
+
+    const resetFilterValues = (defaultValues: RoomFilterValues = DEFAULT_VALUES ) => {
+        setFilterValues(defaultValues)
+    }
 
     const contextValue = useMemo(() => ({
         officeId,
         filterValues,
         setOfficeId,
-        setFilterValues
+        setFilterValues,
+        resetFilterValues
     }), [officeId, filterValues]);
 
 
