@@ -1,4 +1,17 @@
 {
+  // ! Для shadcn
+  // Если честно, не знаю почему он не читает референсы в tsconfig.json, но он их не читает
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": [
+        "./src/shared/*"
+      ],
+    }
+  },
+  // ! Для shadcn
+
+
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },

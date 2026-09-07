@@ -45,7 +45,7 @@
       ],
       "@styles/*": [
         "./src/app/styles/*"
-      ]
+      ],
     },
   },
   "include": ["src"]
