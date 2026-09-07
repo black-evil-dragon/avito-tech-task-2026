@@ -1,19 +1,18 @@
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
 
 import { BookingFilterProvider, BookingHeaderFilter, useBookingFilter } from "@widgets/booking-filter";
 
 import { RoomCard, useGetRoomsQuery } from "@entities/room";
 
-import { formatDateToYYYYMMDD, formatToIsoInterval } from "@shared/lib/utils/date-formatters";
-
+import { formatToIsoInterval } from "@shared/lib/utils/date-formatters";
+import { ROUTES } from "@shared/config";
+import { Button } from "@shared/ui/button";
 
 import { RoomListEmpty } from "./RoomListEmpty";
 import { RoomListError } from "./RoomListError";
 import { RoomListLoading } from "./RoomListLoading";
 import { RoomListNoOffice } from "./RoomListNoOffice";
-import { Button } from "@shared/ui/button";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { ROUTES } from "@shared/config";
-import { useEffect, useMemo, useState } from "react";
 
 
 

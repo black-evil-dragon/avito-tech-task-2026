@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import type { Room } from "../model/types";
+import type { RoomSummary } from "../model/types";
 
 interface RoomCardProps {
-    room: Room,
+    room: RoomSummary,
     actions?: ReactNode
 }
 

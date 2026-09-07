@@ -9,6 +9,7 @@ export const ROUTES = {
 
         LINK_LIST: () => '/rooms',
         LINK_DETAILS: (roomId: PathParam) => `/rooms/${roomId}`,
+
     },
 
     BOOKINGS: {
