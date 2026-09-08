@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
-import { BookingFilter } from "@features/booking-filter";
 import { BookingCancelButton } from "@features/booking-delete";
+import { BookingFilter } from "@features/booking-filter";
 
 import type { BookingsQueryParams, Scope } from "@entities/booking";
 import { BookingCard, useGetBookingsQuery } from "@entities/booking";
@@ -12,7 +12,6 @@ import { useGetOfficesQuery } from "@entities/office";
 import { BookingListEmpty } from "./BookingListEmpty";
 import { BookingListError } from "./BookingListError";
 import { BookingListLoading } from "./BookingListLoading";
-import { PageLoader } from "@shared/ui/pageloader";
 
 
 

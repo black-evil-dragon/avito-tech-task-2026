@@ -12,7 +12,7 @@ export const API = createApi({
         'User'
     ],
 
-    endpoints: (builder) => ({})
+    endpoints: (_builder) => ({})
 
 })
 

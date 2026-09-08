@@ -1,0 +1,85 @@
+networks:
+  bookroom-network:
+    driver: bridge
+
+services:
+  # * _______________________ NGINX _______________________
+  nginx:
+    container_name: bookroom_nginx
+    image: nginx:stable-alpine
+
+    volumes:
+      - './nginx/nginx.conf:/etc/nginx/nginx.conf'
+
+    networks:
+      - bookroom-network
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - client
+      - server
+
+  # * _____________________ ###### _________________________
+
+
+
+
+  # * _______________________ BACK _______________________
+  server:
+    container_name: bookroom_server
+    hostname: bookroom_server
+
+
+    environment:
+      NODE_ENV: production
+
+
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+
+
+    networks:
+      - bookroom-network
+
+    ports:
+      - "3000"
+
+
+  # * _____________________ ###### _________________________
+
+
+
+
+  # * _______________________ FRONT _______________________
+  client:
+    container_name: bookroom_client
+    hostname: bookroom_client
+
+
+    environment:
+      NODE_ENV: production
+
+
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      target: production
+
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+
+
+    networks:
+      - bookroom-network
+
+    ports:
+      - "5173"
+  # * _____________________ ###### _________________________
