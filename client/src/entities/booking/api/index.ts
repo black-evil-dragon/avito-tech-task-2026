@@ -1,23 +1,25 @@
-// import { API, BOOKING_API } from "@shared/api"
+import { API, BOOKING_API, type ListResponse } from "@shared/api"
+import type { Booking } from "../model/types"
+import type { BookingsQueryParams } from "./types"
 
-// export const bookingAPI = API.injectEndpoints({
+export const bookingAPI = API.injectEndpoints({
 
-//     endpoints: (builder) => ({
+    endpoints: (builder) => ({
 
-//         getBookings: builder.query({
-//             query: (params) => ({
-//                 url: BOOKING_API.,
-//                 params: params
-//             }),
+        getBookings: builder.query<ListResponse<Booking>, BookingsQueryParams>({
+            query: (params) => ({
+                url: BOOKING_API.GET_MY_BOOKINGS,
+                params: params
+            }),
 
-//         }),
-
-
-
-//     })
-// })
+        }),
 
 
-// export const {
 
-// } = bookingAPI
+    })
+})
+
+
+export const {
+    useGetBookingsQuery
+} = bookingAPI

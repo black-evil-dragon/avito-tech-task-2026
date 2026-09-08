@@ -14,3 +14,6 @@ export interface Booking {
     office: Office;
     // owner: User;
 }
+
+
+export type Scope = "all" | "upcoming" | "past"
