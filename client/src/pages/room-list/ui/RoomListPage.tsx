@@ -1,12 +1,12 @@
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
 import { Link } from "react-router-dom";
 
-import { BookingFilterProvider, BookingHeaderFilter, useBookingFilter } from "@widgets/booking-filter";
+import { BookingHeaderFilter, useBookingFilter } from "@widgets/booking-filter";
 
 import { RoomCard, useGetRoomsQuery } from "@entities/room";
 
-import { formatToIsoInterval } from "@shared/lib/utils/date-formatters";
 import { ROUTES } from "@shared/config";
+import { formatToIsoInterval } from "@shared/lib/utils/date-formatters";
 import { Button } from "@shared/ui/button";
 
 import { RoomListEmpty } from "./RoomListEmpty";
@@ -19,10 +19,10 @@ import { RoomListNoOffice } from "./RoomListNoOffice";
 
 export const RoomListPage = () => {
     return (
-        <>
+        <div className="ml-10 mr-10">
             <BookingHeaderFilter />
             <RoomListContent />
-        </>
+        </div>
     );
 };
 
@@ -77,18 +77,18 @@ export const RoomListContent = () => {
     }
 
     return (<>
+        <h2 className="mt-10 mb-8 font-bold text-[22px]">Доступные переговорные в этом офисе</h2>
         <div className="grid grid-cols-3 gap-8">
             {rooms.map(room => (
-
                 <RoomCard
                     key={room.id}
                     room={room}
-                    actions={<div className="flex gap-3">
+                    actions={<Fragment>
                         <Link to={ROUTES.ROOMS.LINK_DETAILS(room.id)} className="flex flex-1 items-center justify-center">Подробнее</Link>
 
                         {/* TODO FEATURE BOOKING-CREATE */}
                         <Button className="flex-1">Забронировать</Button>
-                    </div>}
+                    </Fragment>}
                 />
 
 

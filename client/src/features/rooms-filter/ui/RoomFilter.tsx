@@ -11,6 +11,8 @@ import { Calendar } from "@shared/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
 import { TimePickerStep } from "@shared/ui/timepicker";
+import { Button } from "@shared/ui/button";
+import { cn } from "cn";
 
 
 
@@ -43,81 +45,87 @@ export const RoomFilter = ({ values, onChange }: RoomFilterProps) => {
     const selectedOption = DURATION_OPTIONS.find(opt => opt.value === duration);
 
 
-    const updateField = <K extends keyof RoomFilterValues>(key: K, value: RoomFilterValues[K]) => {
+    const updateField = <K extends keyof RoomFilterValues>(key: K, value: RoomFilterValues[K] | null) => {
         onChange((prev) => ({ ...prev, [key]: value }))
     }
 
 
-    // TODO: ADD DEBOUNCE
-    const handleTimeChange = (e: ChangeEvent<HTMLInputElement>) => {
-        let val = e.target.value.replace(/\D/g, "")
-        if (val.length > 4) val = val.slice(0, 4)
-        if (val.length > 2) val = `${val.slice(0, 2)}:${val.slice(2)}`
-        updateField("time", val)
-    }
 
     return (<>
-        <div>
-            <label>Дата</label>
-            <Popover>
-                <PopoverTrigger>
-                    <HugeiconsIcon icon={Calendar02Icon} />
-                    {date ? format(date, "P", { locale: ru }) : "Выберите дату"}
-                </PopoverTrigger>
-                <PopoverContent align="start">
-                    <Calendar
-                        mode="single"
-                        selected={date}
-                        onSelect={(newDate) => updateField("date", newDate)}
+        <div className="flex flex-wrap items-center gap-4 border-t pt-5">
 
-                        locale={ru}
-                    />
-                </PopoverContent>
-            </Popover>
-        </div>
+            {/* ДАТА */}
+            <div className="flex flex-col gap-1.5">
+                <label className="text-[10px] font-bold tracking-wider text-muted-foreground/70 uppercase">Дата</label>
+                <Popover>
+                    <PopoverTrigger className={cn(
+                        "flex items-center h-9 px-3 justify-start text-left font-normal bg-white rounded-lg border border-slate-200 hover:bg-slate-50 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+                        !date && "text-muted-foreground"
+                    )}>
+                        <HugeiconsIcon icon={Calendar02Icon} className="mr-2 h-4 w-4 text-slate-500 shrink-0" />
+                        <span className="truncate">{date ? format(date, "d Октября, сс", { locale: ru }) : "Выберите дату"}</span>
+                    </PopoverTrigger>
+                    <PopoverContent align="start" className="w-auto p-0">
+                        <Calendar
+                            mode="single"
+                            selected={date}
+                            onSelect={(newDate) => updateField("date", newDate)}
+                            locale={ru}
+                        />
+                    </PopoverContent>
+                </Popover>
+            </div>
 
-
-        <div>
-            <label>Время начала</label>
-            <HugeiconsIcon icon={Clock01Icon} />
-            <TimePickerStep
-                step={15}
-                value={time}
-                onChange={(v) => v !== null && updateField("time", v)}
-            />
-        </div>
-
-        <div>
-            <label>Длительность</label>
-            <Select value={duration} onValueChange={(val) => updateField("duration", val)}>
-                <SelectTrigger>
-                    <SelectValue placeholder="Выберите длительность">{selectedOption?.label}</SelectValue>
-                </SelectTrigger>
-                <SelectContent>
-                    {DURATION_OPTIONS.map(({ label, value }) =>
-                        <SelectItem key={value} value={value}>{label}</SelectItem>
-                    )}
-                </SelectContent>
-            </Select>
-        </div>
+            {/* ВРЕМЯ НАЧАЛА */}
+            <div className="flex flex-col gap-1.5">
+                <label className="text-[10px] font-bold tracking-wider text-muted-foreground/70 uppercase">
+                    Время начала
+                </label>
 
 
-        <div>
-            <label>Вместимость</label>
-            <Select value={capacity} onValueChange={(val) => updateField("capacity", val)}>
-                <SelectTrigger>
-                    <HugeiconsIcon icon={UserGroupIcon} />
-                    <SelectValue placeholder="Мин. количество" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="2">2 чел.</SelectItem>
-                    <SelectItem value="4">4 чел.</SelectItem>
-                    <SelectItem value="6">6 чел.</SelectItem>
-                    <SelectItem value="8">8 чел.</SelectItem>
-                    <SelectItem value="10">10 чел.</SelectItem>
-                    <SelectItem value="12">12 чел.</SelectItem>
-                </SelectContent>
-            </Select>
+                <TimePickerStep
+                    step={15}
+                    value={time}
+                    onChange={(v) => updateField("time", v)}
+                    showIcon={true}
+                    minTime="08:00"
+                    maxTime="22:00"
+                    className="relative flex items-center h-9 px-3 rounded-lg min-w-27.5"
+                />
+            </div>
+
+            {/* ДЛИТЕЛЬНОСТЬ */}
+            <div className="flex flex-col gap-1.5">
+                <label className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">Длительность</label>
+                <Select value={duration} onValueChange={(val) => updateField("duration", val)}>
+                    <SelectTrigger className="h-9 px-3 bg-white border-slate-200 rounded-lg text-sm w-25">
+                        <SelectValue placeholder="1 час">{selectedOption?.label || "1 час"}</SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                        {DURATION_OPTIONS.map(({ label, value }) => (
+                            <SelectItem key={value} value={value}>{label}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+            </div>
+
+            {/* ВМЕСТИМОСТЬ */}
+            <div className="flex flex-col gap-1.5">
+                <label className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">Вместимость</label>
+                <Select value={capacity} onValueChange={(val) => updateField("capacity", val)}>
+                    <SelectTrigger className="h-9 px-3 bg-white border-slate-200 rounded-lg text-sm min-w-30 flex items-center gap-2">
+                        <HugeiconsIcon icon={UserGroupIcon} className="h-4 w-4 text-slate-500 shrink-0" />
+                        <SelectValue placeholder="Мин. 4 чел." />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="2">Мин. 2 чел.</SelectItem>
+                        <SelectItem value="4">Мин. 4 чел.</SelectItem>
+                        <SelectItem value="6">Мин. 6 чел.</SelectItem>
+                        <SelectItem value="8">Мин. 8 чел.</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+
         </div>
     </>);
 };

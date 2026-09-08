@@ -10,14 +10,15 @@ import { useBookingFilter } from "../model/useBookingFilter";
 
 
 export const BookingHeaderFilter = () => {
-    const { data: offices } = useGetOfficesQuery()
+    const { data } = useGetOfficesQuery()
     const { officeId, setOfficeId, filterValues, setFilterValues } = useBookingFilter()
 
+    const offices = data?.items || []
 
     return (<>
         <OfficeSelect
             selectedId={officeId}
-            offices={offices?.items || []}
+            offices={offices}
             onChange={setOfficeId}
         />
 
