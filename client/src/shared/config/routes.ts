@@ -7,7 +7,6 @@ export const ROUTES = {
         PATH_LIST: '/rooms',
         PATH_DETAILS: '/rooms/:roomId',
 
-        LINK_LIST: () => '/rooms',
         LINK_DETAILS: (roomId: PathParam) => `/rooms/${roomId}`,
 
     },
