@@ -3,10 +3,9 @@ import { Link, useParams } from "react-router-dom";
 
 import { NoPage } from "@pages/no-page";
 
-import { RoomSidebar, useGetBookingsByRoomQuery, useGetDetailsQuery, type Room } from "@entities/room";
+import { RoomSidebar, useGetDetailsQuery, type Room } from "@entities/room";
 import { ROUTES } from "@shared/config";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@shared/ui/breadcrumb";
-import { useMemo } from "react";
 import { BookingTimetable } from "@widgets/booking-timetable";
 
 
@@ -17,7 +16,7 @@ const RoomDetailsBreadcrumbs = ({ room }: { room: Room }) => (
         <BreadcrumbList>
             <BreadcrumbItem>
                 <Link
-                    to={ROUTES.ROOMS.LINK_LIST()}
+                    to={ROUTES.ROOMS.PATH_LIST}
                 >
                     Переговорные
                 </Link>
@@ -28,7 +27,7 @@ const RoomDetailsBreadcrumbs = ({ room }: { room: Room }) => (
             <BreadcrumbItem>
                 <Link
                     // TODO: THINK ABOUT BACK LINK
-                    to={ROUTES.ROOMS.LINK_LIST()}
+                    to={ROUTES.ROOMS.PATH_LIST}
                 >
                     {room.office.name}
                 </Link>
@@ -45,6 +44,7 @@ const RoomDetailsBreadcrumbs = ({ room }: { room: Room }) => (
 
 
 
+
 export const RoomDetailsPage = () => {
 
     const params = useParams()
@@ -57,8 +57,8 @@ export const RoomDetailsPage = () => {
 
 
 
-
     const { data: room, isLoading } = useGetDetailsQuery(roomId)
+
 
 
     if (isLoading)
@@ -68,11 +68,16 @@ export const RoomDetailsPage = () => {
         return <NoPage />
 
     return (<>
-        <RoomDetailsBreadcrumbs room={room} />
+        <div className="ml-10 mr-10">
+            <RoomDetailsBreadcrumbs room={room} />
 
-        <RoomSidebar room={room} />
+            <div className="mt-10 grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-8">
+                <div>
+                    <RoomSidebar room={room} />
+                </div>
 
-        <br />
-        <BookingTimetable roomId={roomId} />
+                <BookingTimetable roomId={roomId} />
+            </div>
+        </div>
     </>);
 };

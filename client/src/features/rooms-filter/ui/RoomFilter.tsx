@@ -1,17 +1,15 @@
 
-import { Calendar02Icon, Clock01Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
+import { Calendar02Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { format } from "date-fns";
 import { ru } from "date-fns/locale/ru";
 
-import { type ChangeEvent } from "react";
 
 
 import { Calendar } from "@shared/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@shared/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@shared/ui/select";
 import { TimePickerStep } from "@shared/ui/timepicker";
-import { Button } from "@shared/ui/button";
 import { cn } from "cn";
 
 
@@ -88,8 +86,8 @@ export const RoomFilter = ({ values, onChange }: RoomFilterProps) => {
                     value={time}
                     onChange={(v) => updateField("time", v)}
                     showIcon={true}
-                    minTime="08:00"
-                    maxTime="22:00"
+                    minTime="09:00"
+                    maxTime="20:00"
                     className="relative flex items-center h-9 px-3 rounded-lg min-w-27.5"
                 />
             </div>
