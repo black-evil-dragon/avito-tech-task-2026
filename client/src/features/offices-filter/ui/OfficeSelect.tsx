@@ -10,8 +10,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 interface OfficeSelectProps {
     offices: Office[],
     selectedId?: string | null,
+    placeholder?: string
+
 
     isLoading?: boolean
+    isBlank?: boolean
 
     onChange: (value: string | null) => void
 }
@@ -20,58 +23,14 @@ interface OfficeSelectProps {
 export const OfficeSelect = ({
     offices,
     selectedId,
+    placeholder = "Выберите офис",
     isLoading,
+    isBlank,
     onChange,
 
 }: OfficeSelectProps) => {
 
-    const [localTime, setLocalTime] = useState<string>("---")
-
-    // * Вообще подумал, что у компании не так может быть офисов,
-    // * чтобы использовать useMemo
-    // const officiesMap = useMemo(() => officies.reduce(
-    //     (acc, val) => {
-    //         acc[val.id] = val
-    //         return acc
-    //     }, {} as Record<string, Office>
-    // ), [officies])
-
-
-    // const currentOffice = !!selectedId ? officiesMap[selectedId] : null
-
     const currentOffice = offices.find(office => office.id === selectedId) || null
-    const currentAddress = currentOffice?.address || "Адрес не выбран"
-
-
-
-    useEffect(() => {
-        if (!currentOffice?.timezone) {
-            setLocalTime("---")
-            return
-        }
-
-        const updateTime = () => {
-            try {
-                const timePart = new Date().toLocaleTimeString("ru-RU", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    timeZone: currentOffice.timezone,
-                })
-
-                setLocalTime(timePart)
-
-            } catch (e) {
-                setLocalTime("---")
-            }
-        }
-
-        updateTime()
-        const interval = setInterval(updateTime, 60 * 100)
-
-        return () => clearInterval(interval)
-    }, [currentOffice?.timezone])
-
-
 
 
     return <>
@@ -81,7 +40,7 @@ export const OfficeSelect = ({
             disabled={isLoading}
         >
             <SelectTrigger>
-                <SelectValue placeholder={isLoading ? "Загрузка..." : "Выберите офис"} >
+                <SelectValue placeholder={isLoading ? "Загрузка..." : placeholder} >
                     {currentOffice ? currentOffice.name : undefined}
                 </SelectValue>
             </SelectTrigger>
@@ -91,13 +50,11 @@ export const OfficeSelect = ({
                         {office.name}
                     </SelectItem>
                 ))}
+
+                {isBlank && <SelectItem key={'null'} value={null}>
+                    {placeholder}
+                </SelectItem>}
             </SelectContent>
         </Select>
-
-        <div>
-            <span>{currentAddress}</span>
-            *
-            <span>Местное время: {localTime}</span>
-        </div>
     </>
 };

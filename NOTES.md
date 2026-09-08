@@ -66,4 +66,9 @@
 
 ### feature/user-session
 
-Github PR
+[Github PR](https://github.com/talense-tasks/frontend-trainee-assignment-autumn-2026-flow-2-black-evil-dragon-aef4b6ea/pull/6)
+
+> Размышлял о создании `store` для сессии пользователя, но по итогу посмотрел, что здесь уместно вызывать `query` в корне, а дальше пользоваться кешем. Время поджимает~
+
+
+### feature/user-bookings
