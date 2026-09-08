@@ -12,6 +12,14 @@ export const bookingAPI = API.injectEndpoints({
                 params: params
             }),
 
+
+            providesTags: (result) =>
+                result
+                    ? [
+                        ...result.items.map(({ id }) => ({ type: 'Booking' as const, id })),
+                        { type: 'Booking' as const, id: 'Booking_list' },
+                    ]
+                    : [{ type: 'Booking' as const, id: 'Booking_list' }],
         }),
 
 

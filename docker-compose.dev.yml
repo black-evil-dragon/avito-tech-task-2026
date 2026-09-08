@@ -73,6 +73,7 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
+      target: development
 
     volumes:
       - ./client:/app

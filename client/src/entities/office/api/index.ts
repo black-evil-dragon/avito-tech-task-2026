@@ -14,6 +14,14 @@ export const officeAPI = API.injectEndpoints({
         getOffices: builder.query<ListResponse<Office>, void>({
             query: () => OFFICE_API.GET_LIST,
 
+            providesTags: (result) =>
+                result
+                    ? [
+                        ...result.items.map(({ id }) => ({ type: 'Office' as const, id })),
+                        { type: 'Office' as const, id: 'Office_list' },
+                    ]
+                    : [{ type: 'Office' as const, id: 'Office_list' }],
+
         }),
 
 

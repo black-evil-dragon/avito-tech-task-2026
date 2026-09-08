@@ -10,12 +10,11 @@ export const BaseLayout = () => {
 
     return (<>
 
+        <NetworkStatus />
+
         {/* App header */}
         <Header />
 
-        <br />
-
-        <NetworkStatus />
 
         {/* App content */}
         <Outlet />
