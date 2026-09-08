@@ -42,4 +42,39 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
+
+
+  build: {
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+      },
+    },
+
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (
+              id.includes('react') ||
+              id.includes('redux') ||
+              id.includes('router')
+            ) {
+              return 'vendor-core';
+            }
+            if (id.includes('@base-ui')) {
+              return 'vendor-ui';
+            }
+            if (id.includes('date-fns') || id.includes('hugeicons')) {
+              return 'vendor-utils';
+            }
+            return 'vendor';
+          }
+        }
+      }
+    }
+  }
 })
