@@ -9,7 +9,15 @@ export const userAPI = API.injectEndpoints({
         getMe: builder.query<User, void>({
             query: () => ({
                 url: USER_API.GET_ME
-            })
+            }),
+
+            providesTags: (result) =>
+                result
+                    ? [
+                        { type: 'User' as const, id: result.id },
+                        { type: 'User' as const, id: 'CURRENT' }
+                    ]
+                    : [{ type: 'User' as const, id: 'CURRENT' }],
         })
 
 

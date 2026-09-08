@@ -17,14 +17,33 @@ export const roomAPI = API.injectEndpoints({
                 params: params
             }),
 
+
+            providesTags: (result) =>
+                result
+                    ? [
+                        ...result.items.map(({ id }) => ({ type: 'Room' as const, id })),
+                        { type: 'Room' as const, id: 'LIST' },
+                    ]
+                    : [{ type: 'Room' as const, id: 'LIST' }],
+
         }),
+
 
 
         getDetails: builder.query<Room, PathParam>({
             query: (roomId) => ({
                 url: ROOM_API.GET_BY_ID(roomId)
-            })
+            }),
+
+            providesTags: (result, _, roomId) =>
+                result
+                    ? [
+                        { type: 'Room' as const, id: result.id },
+                    ]
+                    : [{ type: 'Room' as const, id: roomId }],
         }),
+
+
 
         getBookingsByRoom: builder.query<ListResponse<Booking>, RoomBookingsQueryParams>({
             query: (queryParams) => ({
@@ -33,7 +52,15 @@ export const roomAPI = API.injectEndpoints({
                     to: queryParams.to,
                     from: queryParams.from
                 }
-            })
+            }),
+
+            providesTags: (result, _, {roomId}) =>
+                result
+                    ? [
+                        ...result.items.map(({ id }) => ({ type: 'Room' as const, id })),
+                        { type: 'Room' as const, id: `LIST_ROOM_${roomId}` },
+                    ]
+                    : [{ type: 'Room' as const, id: `LIST_ROOM_${roomId}` }],
         })
 
 

@@ -9,6 +9,10 @@ export const bookingCancelAPI = API.injectEndpoints({
                 url: BOOKING_API.CANCEL_BY_ID(bookingId),
                 method: "DELETE"
             }),
+
+            invalidatesTags: (result, error, bookingId) => [
+                { type: 'Booking' as const, id: bookingId }
+            ]
         }),
 
 
