@@ -1,15 +1,20 @@
 import { Button } from "@shared/ui/button"
+import { PageResult } from "@shared/ui/pageresult"
 
 
 export const BookingListError = ({ refetch }: { refetch: () => void }) => {
     return (<>
-        <div>Не удалось загрузить данные</div>
-
-        <div>
-            <p>Произошла ошибка при загрузке ваших бронирований</p>
-        </div>
-
-        <Button onClick={() => refetch()}>Попробовать снова</Button>
+        <PageResult
+            title="Не удалось загрузить данные"
+            description={
+                <p>Произошла ошибка при загрузке ваших бронирований</p>
+            }
+            actions={
+                <Button onClick={() => refetch()}>
+                    Попробовать снова
+                </Button>
+            }
+        />
     </>)
 }
 
